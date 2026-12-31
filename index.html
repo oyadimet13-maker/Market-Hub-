@@ -18,6 +18,34 @@
 <section id="sellerStudio" style="display:none;margin:30px 0"><div class="section-head"><h2>Seller studio</h2><span style="color:var(--muted);font-size:13px">Share your goods with customers</span></div><div class="product" style="padding:18px"><form id="postForm"><input id="postTitle" required maxlength="90" placeholder="What are you selling?" style="width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;margin-bottom:10px"><textarea id="postDescription" required maxlength="600" placeholder="Describe your product..." style="width:100%;min-height:90px;padding:12px;border:1px solid var(--line);border-radius:10px;margin-bottom:10px;font:inherit"></textarea><input id="postPrice" placeholder="Price (e.g. ₦25,000)" style="width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;margin-bottom:10px"><label style="display:block;font-size:13px;margin:8px 0">Add a product photo or video (optional)<input id="postMedia" type="file" accept="image/*,video/*" style="display:block;width:100%;margin-top:8px"></label><input id="postLink" type="url" placeholder="Product link (optional)" style="width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;margin:10px 0"><button class="btn primary" type="submit">Publish post</button><p id="postNotice" role="status" style="font-size:13px;color:var(--muted)"></p></form></div></section><section id="communityFeed"><div class="section-head"><h2>Latest from sellers</h2><span style="color:var(--muted);font-size:13px">Product posts and videos</span></div><div id="sellerPosts" class="grid"></div><p id="feedEmpty" class="empty" style="display:block">Seller posts will appear here.</p></section><section id="products"><div class="section-head"><h2>Popular products</h2><span style="color:var(--muted);font-size:13px">Discover something great</span></div><div class="grid" id="grid"></div><div class="empty" id="empty">No products match your search. Try another keyword.</div></section></main>
 <footer class="footer">© 2026 Market Hub · A simpler way to buy and sell.</footer>
 <div class="modal-back" id="modalBack"><div class="modal"><button class="close" id="closeBtn" aria-label="Close">×</button><h2 id="modalTitle">Create your account</h2><p id="modalDescription">Join Market Hub to buy and sell with ease.</p><div id="signupFields"><input autocomplete="name" placeholder="Full name" id="name"><input autocomplete="tel" type="tel" placeholder="Phone number (e.g. +234...)" id="phone"><input autocomplete="email" type="email" placeholder="Email address" id="email"><input autocomplete="address-level2" placeholder="City / location (optional)" id="location"><input autocomplete="new-password" type="password" placeholder="Create password" id="password"><input autocomplete="new-password" type="password" placeholder="Confirm password" id="confirmPassword"><select id="role"><option value="customer">I am a customer</option><option value="seller">I am a seller</option></select></div><div id="loginFields" style="display:none"><input autocomplete="email" type="email" placeholder="Email address" id="loginEmail"><input autocomplete="current-password" type="password" placeholder="Password" id="loginPassword"></div><button class="btn primary" id="submitBtn">Create account</button><div style="display:flex;align-items:center;gap:10px;margin:15px 0;color:var(--muted);font-size:12px"><span style="height:1px;background:var(--line);flex:1"></span>OR<span style="height:1px;background:var(--line);flex:1"></span></div><button class="btn secondary" id="googleBtn" style="width:100%">Continue with Google</button><p id="switchText" style="text-align:center">Already have an account? <a href="#" id="switchMode" style="color:var(--purple);font-weight:700">Sign in</a></p><p id="notice" role="status" aria-live="polite"></p></div></div>
+<script>
+/* Keep the account modal usable even if Firebase's module fails to load. */
+(function(){
+  const byId=id=>document.getElementById(id);
+  const back=byId('modalBack');
+  function showAccount(isLogin){
+    byId('modalTitle').textContent=isLogin?'Welcome back':'Create your account';
+    byId('modalDescription').textContent=isLogin?'Sign in to continue to Market Hub.':'Join Market Hub to buy and sell with ease.';
+    byId('signupFields').style.display=isLogin?'none':'block';
+    byId('loginFields').style.display=isLogin?'block':'none';
+    byId('submitBtn').style.display='block';
+    byId('googleBtn').style.display='block';
+    byId('switchText').style.display='block';
+    byId('submitBtn').textContent=isLogin?'Sign in':'Create account';
+    byId('switchText').innerHTML=isLogin?'New to Market Hub? <a href="#" id="switchMode" style="color:var(--purple);font-weight:700">Create an account</a>':'Already have an account? <a href="#" id="switchMode" style="color:var(--purple);font-weight:700">Sign in</a>';
+    byId('notice').textContent='';
+    back.style.display='flex';
+    back.dataset.login=isLogin?'true':'false';
+  }
+  byId('joinBtn').addEventListener('click',()=>showAccount(false));
+  byId('loginBtn').addEventListener('click',()=>showAccount(true));
+  byId('closeBtn').addEventListener('click',()=>back.style.display='none');
+  back.addEventListener('click',e=>{if(e.target===back)back.style.display='none'});
+  byId('switchText').addEventListener('click',e=>{
+    if(e.target.id==='switchMode'){e.preventDefault();showAccount(back.dataset.login!=='true')}
+  });
+})();
+</script>
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
 import { getAuth, GoogleAuthProvider, signInWithPopup, createUserWithEmailAndPassword, signInWithEmailAndPassword, updateProfile, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
