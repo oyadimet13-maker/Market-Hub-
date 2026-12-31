@@ -23,11 +23,14 @@ service cloud.firestore {
         && request.resource.data.sellerId == request.auth.uid
         && request.resource.data.name is string
         && request.resource.data.name.size() > 0
+        && request.resource.data.description is string
         && request.resource.data.price is number
         && request.resource.data.price > 0;
-      allow update, delete: if isSeller()
+      allow update: if isSeller()
         && resource.data.sellerId == request.auth.uid
         && request.resource.data.sellerId == request.auth.uid;
+      allow delete: if isSeller()
+        && resource.data.sellerId == request.auth.uid;
     }
   }
 }
