@@ -12,7 +12,7 @@
 </style>
 </head>
 <body>
-<header class="top"><nav class="nav"><div class="brand">Market<span>Hub</span></div><label class="search">⌕ <input id="search" placeholder="Search products, shops and more..." aria-label="Search products"></label><div class="nav-actions"><button class="btn secondary" id="loginBtn">Log in</button><button class="btn primary" id="joinBtn">Join Market Hub</button></div></nav></header>
+<header class="top"><nav class="nav"><div class="brand">Market<span>Hub</span></div><label class="search">⌕ <input id="search" placeholder="Search products, shops and more..." aria-label="Search products"></label><div class="nav-actions"><button class="btn secondary" id="loginBtn" onclick="openMarketHubAccount(true)">Log in</button><button class="btn primary" id="joinBtn" onclick="openMarketHubAccount(false)">Join Market Hub</button></div></nav></header>
 <section class="hero"><div class="hero-card"><div><h1>Everything you need, all in one market.</h1><p>Discover great products, connect with trusted sellers, and make buying and selling simpler.</p><button class="btn" onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">Explore products →</button></div><div class="hero-art" aria-hidden="true">🛍️</div></div></section>
 <main class="wrap"><div class="section-head"><h2>Explore categories</h2></div><div class="categories" id="categories"><button class="chip active" data-category="All">All</button><button class="chip" data-category="Electronics">Electronics</button><button class="chip" data-category="Fashion">Fashion</button><button class="chip" data-category="Home">Home & Living</button><button class="chip" data-category="Beauty">Beauty</button></div>
 <section id="sellerStudio" style="display:none;margin:30px 0"><div class="section-head"><h2>Seller studio</h2><span style="color:var(--muted);font-size:13px">Share your goods with customers</span></div><div class="product" style="padding:18px"><form id="postForm"><input id="postTitle" required maxlength="90" placeholder="What are you selling?" style="width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;margin-bottom:10px"><textarea id="postDescription" required maxlength="600" placeholder="Describe your product..." style="width:100%;min-height:90px;padding:12px;border:1px solid var(--line);border-radius:10px;margin-bottom:10px;font:inherit"></textarea><input id="postPrice" placeholder="Price (e.g. ₦25,000)" style="width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;margin-bottom:10px"><label style="display:block;font-size:13px;margin:8px 0">Add a product photo or video (optional)<input id="postMedia" type="file" accept="image/*,video/*" style="display:block;width:100%;margin-top:8px"></label><input id="postLink" type="url" placeholder="Product link (optional)" style="width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;margin:10px 0"><button class="btn primary" type="submit">Publish post</button><p id="postNotice" role="status" style="font-size:13px;color:var(--muted)"></p></form></div></section><section id="communityFeed"><div class="section-head"><h2>Latest from sellers</h2><span style="color:var(--muted);font-size:13px">Product posts and videos</span></div><div id="sellerPosts" class="grid"></div><p id="feedEmpty" class="empty" style="display:block">Seller posts will appear here.</p></section><section id="products"><div class="section-head"><h2>Popular products</h2><span style="color:var(--muted);font-size:13px">Discover something great</span></div><div class="grid" id="grid"></div><div class="empty" id="empty">No products match your search. Try another keyword.</div></section></main>
@@ -45,6 +45,21 @@
     if(e.target.id==='switchMode'){e.preventDefault();showAccount(back.dataset.login!=='true')}
   });
 })();
+</script>
+<script>
+window.openMarketHubAccount=function(isLogin){
+  const el=id=>document.getElementById(id);
+  el('modalTitle').textContent=isLogin?'Welcome back':'Create your account';
+  el('modalDescription').textContent=isLogin?'Sign in to continue to Market Hub.':'Join Market Hub to buy and sell with ease.';
+  el('signupFields').style.display=isLogin?'none':'block';
+  el('loginFields').style.display=isLogin?'block':'none';
+  el('submitBtn').style.display='block';
+  el('googleBtn').style.display='block';
+  el('switchText').style.display='block';
+  el('submitBtn').textContent=isLogin?'Sign in':'Create account';
+  el('notice').textContent='';
+  el('modalBack').style.display='flex';
+};
 </script>
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
