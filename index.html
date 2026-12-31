@@ -1,237 +1,42 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#6d28d9">
-<title>Market Hub — Shop and sell with ease</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f68b1e"><title>Market Hub — Shop and sell</title>
 <style>
-:root{--purple:#6d28d9;--deep:#4c1d95;--light:#f5f0ff;--ink:#211638;--muted:#766d86;--line:#eee8f6;--white:#fff}
-*{box-sizing:border-box}body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;background:#fbfaff;color:var(--ink)}button,input,select{font:inherit}button{cursor:pointer}.top{background:var(--white);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}.nav{max-width:1120px;margin:auto;padding:15px 22px;display:flex;align-items:center;gap:22px}.brand{font-size:21px;font-weight:850;color:var(--purple);white-space:nowrap}.brand span{color:var(--ink)}.search{flex:1;display:flex;background:#f7f4fb;border:1px solid var(--line);border-radius:12px;padding:0 12px;align-items:center}.search input{width:100%;border:0;outline:0;background:transparent;padding:12px}.nav-actions{display:flex;gap:9px}.btn{border:0;border-radius:10px;padding:11px 16px;font-weight:700}.primary{background:var(--purple);color:white}.secondary{background:var(--light);color:var(--purple)}.hero{max-width:1120px;margin:26px auto 0;padding:0 22px}.hero-card{background:linear-gradient(115deg,#4c1d95,#7c3aed 62%,#a78bfa);color:#fff;border-radius:22px;padding:42px;display:flex;align-items:center;justify-content:space-between;gap:20px;overflow:hidden}.hero h1{font-size:clamp(30px,5vw,48px);line-height:1.08;margin:0 0 12px;max-width:560px}.hero p{color:#eee6ff;max-width:500px;line-height:1.6;margin:0 0 22px}.hero .btn{background:white;color:var(--deep)}.hero-art{font-size:clamp(75px,12vw,130px);filter:drop-shadow(0 15px 15px #32105b66)}.wrap{max-width:1120px;margin:30px auto;padding:0 22px}.section-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}.section-head h2{margin:0;font-size:23px}.categories{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:26px}.chip{border:1px solid var(--line);background:white;color:var(--ink);padding:9px 14px;border-radius:999px}.chip.active{background:var(--light);border-color:#c4a8f4;color:var(--purple);font-weight:700}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}.product{background:white;border:1px solid var(--line);border-radius:16px;overflow:hidden}.photo{height:155px;background:linear-gradient(135deg,#f2eaff,#e7ddff);display:grid;place-items:center;font-size:58px}.info{padding:13px}.info h3{font-size:15px;margin:0 0 7px}.price{font-weight:850;color:var(--purple);font-size:17px}.seller{font-size:12px;color:var(--muted);margin:7px 0 12px}.buy{width:100%;padding:9px;border:0;border-radius:9px;background:var(--light);color:var(--purple);font-weight:750}.empty{display:none;color:var(--muted);padding:24px;text-align:center}.footer{margin-top:44px;background:#211638;color:#e9e0f7;padding:28px 22px;text-align:center}.modal-back{display:none;position:fixed;inset:0;background:#170d2c99;z-index:10;align-items:center;justify-content:center;padding:18px}.modal{background:white;border-radius:18px;padding:24px;width:min(420px,100%)}.modal h2{margin:0 0 6px}.modal p{color:var(--muted);font-size:14px}.modal input,.modal select{width:100%;padding:12px;margin:7px 0;border:1px solid var(--line);border-radius:10px}.modal .btn{width:100%;margin-top:10px}.close{float:right;border:0;background:none;font-size:22px;color:var(--muted)}
-@media(max-width:760px){.nav{flex-wrap:wrap;gap:10px}.search{order:3;flex-basis:100%}.nav-actions{margin-left:auto}.hero-card{padding:28px}.hero-art{font-size:70px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.photo{height:125px}}@media(max-width:390px){.hero-art{display:none}.nav-actions .btn{padding:9px 11px}.grid{gap:10px}}
-</style>
-</head>
-<body>
-<header class="top"><nav class="nav"><div class="brand">Market<span>Hub</span></div><label class="search">⌕ <input id="search" placeholder="Search products, shops and more..." aria-label="Search products"></label><div class="nav-actions"><button class="btn secondary" id="loginBtn" onclick="openMarketHubAccount(true)">Log in</button><button class="btn primary" id="joinBtn" onclick="openMarketHubAccount(false)">Join Market Hub</button></div></nav></header>
-<section class="hero"><div class="hero-card"><div><h1>Everything you need, all in one market.</h1><p>Discover great products, connect with trusted sellers, and make buying and selling simpler.</p><button class="btn" onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">Explore products →</button></div><div class="hero-art" aria-hidden="true">🛍️</div></div></section>
-<main class="wrap"><section id="accountDashboard" class="wrap" style="display:none">
-<div class="hero-card" style="margin-bottom:24px"><div><h1 id="dashWelcome" style="font-size:32px">Welcome to Market Hub</h1><p id="dashEmail">Your account is ready.</p></div><div class="hero-art">👋</div></div>
-<div class="section-head"><h2>Your account</h2></div>
-<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin-bottom:28px">
-<article class="product info"><h3>My profile</h3><p id="dashRole" class="seller">Customer account</p><button class="buy" id="browseBtn">Browse products</button></article>
-<article class="product info"><h3>Buying on Market Hub</h3><p class="seller">Discover products and connect with sellers.</p><button class="buy" id="dashShopBtn">Explore marketplace</button></article>
-<article class="product info"><h3>Selling on Market Hub</h3><p class="seller">Publish products and reach customers.</p><button class="buy" id="sellerAccessBtn">Open Seller Studio</button></article></div>
-<div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:25px"><button class="btn secondary" id="changeRoleBtn">Switch account type</button><button class="btn primary" id="dashboardLogoutBtn">Log out</button></div><p id="dashboardNotice" role="status" style="color:var(--muted)"></p></section><div class="section-head"><h2>Explore categories</h2></div><div class="categories" id="categories"><button class="chip active" data-category="All">All</button><button class="chip" data-category="Electronics">Electronics</button><button class="chip" data-category="Fashion">Fashion</button><button class="chip" data-category="Home">Home & Living</button><button class="chip" data-category="Beauty">Beauty</button></div>
-<section id="sellerStudio" style="display:none;margin:30px 0"><div class="section-head"><h2>Seller studio</h2><span style="color:var(--muted);font-size:13px">Share your goods with customers</span></div><div class="product" style="padding:18px"><form id="postForm"><input id="postTitle" required maxlength="90" placeholder="What are you selling?" style="width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;margin-bottom:10px"><textarea id="postDescription" required maxlength="600" placeholder="Describe your product..." style="width:100%;min-height:90px;padding:12px;border:1px solid var(--line);border-radius:10px;margin-bottom:10px;font:inherit"></textarea><input id="postPrice" placeholder="Price (e.g. ₦25,000)" style="width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;margin-bottom:10px"><label style="display:block;font-size:13px;margin:8px 0">Add a product photo or video (optional)<input id="postMedia" type="file" accept="image/*,video/*" style="display:block;width:100%;margin-top:8px"></label><input id="postLink" type="url" placeholder="Product link (optional)" style="width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;margin:10px 0"><button class="btn primary" type="submit">Publish post</button><p id="postNotice" role="status" style="font-size:13px;color:var(--muted)"></p></form></div></section><section id="communityFeed"><div class="section-head"><h2>Latest from sellers</h2><span style="color:var(--muted);font-size:13px">Product posts and videos</span></div><div id="sellerPosts" class="grid"></div><p id="feedEmpty" class="empty" style="display:block">Seller posts will appear here.</p></section><section id="products"><div class="section-head"><h2>Popular products</h2><span style="color:var(--muted);font-size:13px">Discover something great</span></div><div class="grid" id="grid"></div><div class="empty" id="empty">No products match your search. Try another keyword.</div></section></main>
-<footer class="footer">© 2026 Market Hub · A simpler way to buy and sell.</footer>
-<div class="modal-back" id="modalBack"><div class="modal"><button class="close" id="closeBtn" aria-label="Close">×</button><h2 id="modalTitle">Create your account</h2><p id="modalDescription">Join Market Hub to buy and sell with ease.</p><div id="signupFields"><input autocomplete="name" placeholder="Full name" id="name"><input autocomplete="tel" type="tel" placeholder="Phone number (e.g. +234...)" id="phone"><input autocomplete="email" type="email" placeholder="Email address" id="email"><input autocomplete="address-level2" placeholder="City / location (optional)" id="location"><input autocomplete="new-password" type="password" placeholder="Create password" id="password"><input autocomplete="new-password" type="password" placeholder="Confirm password" id="confirmPassword"><select id="role"><option value="customer">I am a customer</option><option value="seller">I am a seller</option></select></div><div id="loginFields" style="display:none"><input autocomplete="email" type="email" placeholder="Email address" id="loginEmail"><input autocomplete="current-password" type="password" placeholder="Password" id="loginPassword"></div><button class="btn primary" id="submitBtn">Create account</button><div style="display:flex;align-items:center;gap:10px;margin:15px 0;color:var(--muted);font-size:12px"><span style="height:1px;background:var(--line);flex:1"></span>OR<span style="height:1px;background:var(--line);flex:1"></span></div><button class="btn secondary" id="googleBtn" style="width:100%">Continue with Google</button><p id="switchText" style="text-align:center">Already have an account? <a href="#" id="switchMode" style="color:var(--purple);font-weight:700">Sign in</a></p><p id="notice" role="status" aria-live="polite"></p></div></div>
+:root{--orange:#f68b1e;--deep:#e8790b;--ink:#282828;--muted:#777;--line:#eee;--bg:#f5f5f5}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,system-ui,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}.top{background:#fff;position:sticky;top:0;z-index:5;box-shadow:0 2px 7px #00000010}.nav{max-width:1180px;margin:auto;padding:13px 18px;display:flex;align-items:center;gap:18px}.brand{font-size:25px;font-weight:900;color:var(--orange);white-space:nowrap}.brand span{color:#333}.search{display:flex;flex:1;border:1px solid #ccc;border-radius:4px;overflow:hidden;background:#fff}.search input{border:0;outline:0;padding:13px;width:100%}.search button,.primary{background:var(--orange);color:white;border:0}.search button{padding:0 18px;font-weight:bold}.btn{padding:11px 15px;border:0;border-radius:4px;font-weight:bold}.primary{background:var(--orange);color:white}.secondary{background:#fff3e6;color:#9b4d00}.nav-actions{display:flex;gap:8px}.hero{max-width:1180px;margin:18px auto;padding:0 18px}.hero-card{background:linear-gradient(110deg,#fff1df,#ffe0b5);padding:35px;border-radius:7px;display:flex;justify-content:space-between;align-items:center;gap:20px}.hero h1{font-size:clamp(28px,4vw,43px);margin:0 0 10px}.hero p{color:#555;line-height:1.5}.hero-art{font-size:90px}.wrap{max-width:1180px;margin:22px auto;padding:0 18px}.section-head{display:flex;justify-content:space-between;align-items:center;margin:18px 0 13px}.section-head h2{font-size:21px;margin:0}.categories{display:flex;gap:10px;overflow:auto;padding-bottom:8px}.chip{background:#fff;border:1px solid #ddd;border-radius:4px;padding:10px 15px;white-space:nowrap}.chip.active{background:#fff0df;border-color:var(--orange);color:#a44e00;font-weight:bold}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.product{background:white;border-radius:5px;overflow:hidden;box-shadow:0 1px 5px #0000000d}.photo{height:160px;background:#fff3e6;display:grid;place-items:center;font-size:60px;overflow:hidden}.info{padding:13px}.info h3{font-size:15px;font-weight:500;margin:0 0 8px}.price{font-size:19px;font-weight:800;margin:7px 0;color:#222}.seller{font-size:12px;color:var(--muted);margin:7px 0}.buy{width:100%;background:var(--orange);color:white;border:0;border-radius:4px;padding:10px;font-weight:bold}.empty{display:none;text-align:center;padding:25px;color:var(--muted)}.footer{text-align:center;background:#292929;color:#eee;padding:25px;margin-top:40px}.modal-back{display:none;position:fixed;inset:0;background:#0009;z-index:10;align-items:center;justify-content:center;padding:16px}.modal{background:#fff;border-radius:7px;padding:23px;width:min(440px,100%);max-height:92vh;overflow:auto}.modal h2{margin:0 0 7px}.modal p{color:var(--muted);font-size:14px}.modal input,.modal select{width:100%;padding:12px;margin:6px 0;border:1px solid #ddd;border-radius:4px}.modal .btn{width:100%;margin-top:9px}.close{float:right;border:0;background:none;font-size:25px}.profile-row{display:flex;gap:15px;align-items:center}.avatar{width:76px;height:76px;border-radius:50%;object-fit:cover;background:#ffe7c9;border:3px solid #fff0df}.panel{background:#fff;padding:18px;border-radius:6px;margin:15px 0}.panel input,.panel textarea,.panel select{width:100%;padding:12px;margin:6px 0;border:1px solid #ddd;border-radius:4px}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+@media(max-width:760px){.nav{flex-wrap:wrap;gap:9px}.brand{font-size:22px}.search{order:3;flex-basis:100%}.nav-actions{margin-left:auto}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.photo{height:125px}.hero-card{padding:23px}.hero-art{font-size:60px}}@media(max-width:390px){.nav-actions .btn{padding:9px}.hero-art{display:none}}
+</style></head><body>
+<header class="top"><nav class="nav"><div class="brand">Market<span>Hub</span></div><label class="search"><input id="search" placeholder="Search products, brands and shops..." aria-label="Search products"><button id="searchBtn">SEARCH</button></label><div class="nav-actions"><button class="btn secondary" id="loginBtn">Sign in</button><button class="btn primary" id="joinBtn">Account</button></div></nav></header>
+<section class="hero"><div class="hero-card"><div><h1>Shop great deals every day.</h1><p>Discover products from sellers around you. Buy what you love or start selling on Market Hub.</p><button class="btn primary" onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">Start shopping</button></div><div class="hero-art">🛍️</div></div></section>
+<main class="wrap"><section id="dashboard" style="display:none"><div class="section-head"><h2>My Market Hub account</h2></div><div class="panel"><div class="profile-row"><img id="profilePreview" class="avatar" alt="Profile picture" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100'%3E%3Crect width='100%25' height='100%25' fill='%23ffe7c9'/%3E%3Ctext x='50%25' y='60%25' font-size='48' text-anchor='middle'%3E%F0%9F%91%A4%3C/text%3E%3C/svg%3E"><div><h2 id="dashName">My profile</h2><p id="dashEmail"></p><strong id="dashRole">Customer account</strong></div></div><label style="display:block;margin-top:15px">Change profile picture<input id="profilePhoto" type="file" accept="image/*"></label><label style="display:block;margin-top:10px">Display name<input id="profileName" placeholder="Your name"></label><button class="btn primary" id="saveProfile">Save profile</button><p id="profileNotice" aria-live="polite"></p><div class="tabs"><button class="btn secondary" id="browseBtn">Browse products</button><button class="btn secondary" id="switchRoleBtn">Switch customer / seller</button><button class="btn secondary" id="openSellerBtn">Seller center</button><button class="btn primary" id="logoutBtn">Log out</button></div></div></section>
+<section id="sellerStudio" style="display:none"><div class="section-head"><h2>Seller center — Add a product</h2></div><form class="panel" id="postForm"><input id="postTitle" required maxlength="100" placeholder="Product name"><textarea id="postDescription" required maxlength="600" placeholder="Product description"></textarea><label>Price (₦)<input id="postPrice" type="number" min="1" step="1" required placeholder="Enter your selling price"></label><label>Product category<select id="postCategory"><option>Electronics</option><option>Fashion</option><option>Home</option><option>Beauty</option><option>Phones & Tablets</option><option>Other</option></select></label><label>Product photo<input id="postPhoto" type="file" accept="image/*"></label><button class="btn primary" type="submit">Publish product</button><p id="postNotice" aria-live="polite"></p><small>Products posted here are currently saved on this device only. Shared seller listings need the Firebase database and storage connection.</small></form></section>
+<div id="marketplace"><div class="section-head"><h2>Shop by category</h2></div><div class="categories" id="categories"><button class="chip active" data-category="All">All</button><button class="chip" data-category="Electronics">Electronics</button><button class="chip" data-category="Fashion">Fashion</button><button class="chip" data-category="Home">Home & Living</button><button class="chip" data-category="Beauty">Beauty</button><button class="chip" data-category="Phones & Tablets">Phones & Tablets</button></div><section id="products"><div class="section-head"><h2>Popular products</h2><span style="color:#777;font-size:13px">Find your next favorite</span></div><div class="grid" id="grid"></div><div class="empty" id="empty">No products found. Try another search.</div></section></div></main>
+<footer class="footer">© 2026 Market Hub · Shop and sell with ease.</footer>
+<div class="modal-back" id="modalBack"><div class="modal"><button class="close" id="closeBtn">×</button><h2 id="modalTitle">Welcome to Market Hub</h2><p id="modalDesc">Sign in or create your account.</p><div id="roleChoice"><label>How do you want to use Market Hub?<select id="role"><option value="customer">Continue as Customer</option><option value="seller">Continue as Seller</option></select></label></div><div id="signupFields"><input id="name" autocomplete="name" placeholder="Full name"><input id="phone" autocomplete="tel" placeholder="Phone number"><input id="email" type="email" autocomplete="email" placeholder="Email address"><input id="password" type="password" autocomplete="new-password" placeholder="Create password (at least 8 characters)"><input id="confirmPassword" type="password" placeholder="Confirm password"></div><div id="loginFields" style="display:none"><input id="loginEmail" type="email" autocomplete="email" placeholder="Email address"><input id="loginPassword" type="password" autocomplete="current-password" placeholder="Password"></div><button class="btn primary" id="submitBtn">Create account</button><button class="btn secondary" id="googleBtn">Continue with Google</button><p id="switchText">Already have an account? <a href="#" id="switchMode">Sign in</a></p><p id="notice" role="status" aria-live="polite"></p></div></div>
 <script>
-/* Keep the account modal usable even if Firebase's module fails to load. */
-(function(){
-  const byId=id=>document.getElementById(id);
-  const back=byId('modalBack');
-  function showAccount(isLogin){
-    byId('modalTitle').textContent=isLogin?'Welcome back':'Create your account';
-    byId('modalDescription').textContent=isLogin?'Sign in to continue to Market Hub.':'Join Market Hub to buy and sell with ease.';
-    byId('signupFields').style.display=isLogin?'none':'block';
-    byId('loginFields').style.display=isLogin?'block':'none';
-    byId('submitBtn').style.display='block';
-    byId('googleBtn').style.display='block';
-    byId('switchText').style.display='block';
-    byId('submitBtn').textContent=isLogin?'Sign in':'Create account';
-    byId('switchText').innerHTML=isLogin?'New to Market Hub? <a href="#" id="switchMode" style="color:var(--purple);font-weight:700">Create an account</a>':'Already have an account? <a href="#" id="switchMode" style="color:var(--purple);font-weight:700">Sign in</a>';
-    byId('notice').textContent='';
-    back.style.display='flex';
-    back.dataset.login=isLogin?'true':'false';
-  }
-  byId('joinBtn').addEventListener('click',()=>showAccount(false));
-  byId('loginBtn').addEventListener('click',()=>showAccount(true));
-  byId('closeBtn').addEventListener('click',()=>back.style.display='none');
-  back.addEventListener('click',e=>{if(e.target===back)back.style.display='none'});
-  byId('switchText').addEventListener('click',e=>{
-    if(e.target.id==='switchMode'){e.preventDefault();showAccount(back.dataset.login!=='true')}
-  });
-})();
-</script>
-<script>
-window.openMarketHubAccount=function(isLogin){
-  const el=id=>document.getElementById(id);
-  el('modalTitle').textContent=isLogin?'Welcome back':'Create your account';
-  el('modalDescription').textContent=isLogin?'Sign in to continue to Market Hub.':'Join Market Hub to buy and sell with ease.';
-  el('signupFields').style.display=isLogin?'none':'block';
-  el('loginFields').style.display=isLogin?'block':'none';
-  el('submitBtn').style.display='block';
-  el('googleBtn').style.display='block';
-  el('switchText').style.display='block';
-  el('submitBtn').textContent=isLogin?'Sign in':'Create account';
-  el('notice').textContent='';
-  el('modalBack').style.display='flex';
-};
+(function(){const el=id=>document.getElementById(id),back=el('modalBack');let login=false;function open(isLogin){login=isLogin;el('modalTitle').textContent=isLogin?'Sign in to Market Hub':'Create your Market Hub account';el('modalDesc').textContent=isLogin?'Choose your account type, then sign in.':'Choose how you want to use Market Hub.';el('signupFields').style.display=isLogin?'none':'block';el('loginFields').style.display=isLogin?'block':'none';el('roleChoice').style.display='block';el('submitBtn').textContent=isLogin?'Sign in':'Create account';el('switchText').innerHTML=isLogin?'New here? <a href="#" id="switchMode">Create an account</a>':'Already registered? <a href="#" id="switchMode">Sign in</a>';el('notice').textContent='';back.style.display='flex'}window.openMarketHubAccount=open;el('loginBtn').onclick=()=>open(true);el('joinBtn').onclick=()=>open(false);el('closeBtn').onclick=()=>back.style.display='none';back.onclick=e=>{if(e.target===back)back.style.display='none'};el('switchText').onclick=e=>{if(e.target.id==='switchMode'){e.preventDefault();open(!login)}}})();
 </script>
 <script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
-import { getAuth, GoogleAuthProvider, signInWithPopup, createUserWithEmailAndPassword, signInWithEmailAndPassword, updateProfile, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
-
-const firebaseConfig = {
-  apiKey: "AIzaSyCxW7mCItirOtAdoAJJiQHPnUobr_zC7kM",
-  authDomain: "market-hub-9f2c4.firebaseapp.com",
-  projectId: "market-hub-9f2c4",
-  storageBucket: "market-hub-9f2c4.firebasestorage.app",
-  messagingSenderId: "713305793318",
-  appId: "1:713305793318:web:37b9d7ef8d1b5407dc57e7",
-  measurementId: "G-7H99ZC581X"
-};
-const app = initializeApp(firebaseConfig);
-const auth = getAuth(app);
-const googleProvider = new GoogleAuthProvider();
-const $ = id => document.getElementById(id);
-const back = $('modalBack');
-let loginMode = false;
-
-const products = [
-{name:"Wireless headphones",category:"Electronics",price:"₦18,500",seller:"Sound Corner",emoji:"🎧"},
-{name:"Everyday sneakers",category:"Fashion",price:"₦24,000",seller:"Urban Steps",emoji:"👟"},
-{name:"Minimal desk lamp",category:"Home",price:"₦12,500",seller:"Home Finds",emoji:"💡"},
-{name:"Skincare essentials",category:"Beauty",price:"₦9,800",seller:"Glow Store",emoji:"🧴"},
-{name:"Smart watch",category:"Electronics",price:"₦32,000",seller:"Tech Spot",emoji:"⌚"},
-{name:"Classic handbag",category:"Fashion",price:"₦16,000",seller:"Style Avenue",emoji:"👜"},
-{name:"Decorative vase",category:"Home",price:"₦7,500",seller:"Home Finds",emoji:"🏺"},
-{name:"Perfume collection",category:"Beauty",price:"₦14,500",seller:"Glow Store",emoji:"🌸"}
-];
-let category = "All";
-function render(){
- const q=$('search').value.toLowerCase();
- const items=products.filter(p=>(category==="All"||p.category===category)&&[p.name,p.seller,p.category].join(' ').toLowerCase().includes(q));
- $('grid').innerHTML=items.map(p=>'<article class="product"><div class="photo">'+p.emoji+'</div><div class="info"><h3>'+p.name+'</h3><div class="price">'+p.price+'</div><div class="seller">Sold by '+p.seller+'</div><button class="buy" onclick="alert(\'Sign in to contact the seller and continue.\')">View product</button></div></article>').join('');
- $('empty').style.display=items.length?'none':'block';
-}
-$('search').addEventListener('input',render);
-$('categories').addEventListener('click',e=>{if(e.target.dataset.category){category=e.target.dataset.category;document.querySelectorAll('.chip').forEach(b=>b.classList.toggle('active',b===e.target));render();}});
-function openModal(login){
- loginMode=login;
- $('modalTitle').textContent=login?'Welcome back':'Create your account';
- $('modalDescription').textContent=login?'Sign in to continue to Market Hub.':'Join Market Hub to buy and sell with ease.';
- $('signupFields').style.display=login?'none':'block';
- $('loginFields').style.display=login?'block':'none';
- $('submitBtn').style.display='block'; $('googleBtn').style.display='block'; $('switchText').style.display='block';
- $('submitBtn').textContent=login?'Sign in':'Create account';
- $('switchText').innerHTML=login?'New to Market Hub? <a href="#" id="switchMode" style="color:var(--purple);font-weight:700">Create an account</a>':'Already have an account? <a href="#" id="switchMode" style="color:var(--purple);font-weight:700">Sign in</a>';
- $('notice').textContent=''; back.style.display='flex';
-}
-window.openMarketHubAccount = openModal;
-$('joinBtn').onclick=()=>openModal(false);
-$('loginBtn').onclick=()=>openModal(true);
-$('closeBtn').onclick=()=>back.style.display='none';
-back.addEventListener('click',e=>{if(e.target===back)back.style.display='none';});
-$('switchText').addEventListener('click',e=>{if(e.target.id==='switchMode'){e.preventDefault();openModal(!loginMode);}});
-
-function showError(error){
- const code=error?.code||'';
- const messages={
-  'auth/email-already-in-use':'This email already has an account. Please sign in instead.',
-  'auth/invalid-email':'Please enter a valid email address.',
-  'auth/weak-password':'Choose a stronger password (at least 8 characters).',
-  'auth/invalid-credential':'Email or password is incorrect.',
-  'auth/user-not-found':'No account found with that email. Create an account first.',
-  'auth/wrong-password':'Incorrect password. Please try again.',
-  'auth/popup-blocked':'Your browser blocked the Google sign-in window. Allow pop-ups and try again.',
-  'auth/popup-closed-by-user':'Google sign-in was closed before completion.',
-  'auth/unauthorized-domain':'This website domain is not authorized in Firebase Authentication.',
-  'auth/operation-not-allowed':'This sign-in method is not enabled in Firebase Authentication.',
-  'auth/network-request-failed':'Network problem. Check your internet connection and try again.'
- };
- $('notice').textContent=messages[code]||('Sign-in failed: '+(error?.message||'Please try again.'));
-}
-$('submitBtn').onclick=async()=>{
- const notice=$('notice'); notice.textContent='Please wait...'; $('submitBtn').disabled=true;
- try{
-  if(loginMode){
-   const email=$('loginEmail').value.trim(),password=$('loginPassword').value;
-   if(!email||!password){notice.textContent='Enter your email and password.';return;}
-   await signInWithEmailAndPassword(auth,email,password);
-  }else{
-   const name=$('name').value.trim(),phone=$('phone').value.trim(),email=$('email').value.trim(),password=$('password').value,confirm=$('confirmPassword').value;
-   if(!name||!phone||!email||!password||!confirm){notice.textContent='Please complete all required fields.';return;}
-   if(password.length<8){notice.textContent='Use a password with at least 8 characters.';return;}
-   if(password!==confirm){notice.textContent='Your passwords do not match.';return;}
-   const credential=await createUserWithEmailAndPassword(auth,email,password);
-   await updateProfile(credential.user,{displayName:name});
-   localStorage.setItem('mh_role_'+credential.user.uid,$('role').value);
-  }
-  back.style.display='none';
- }catch(error){showError(error);}
- finally{$('submitBtn').disabled=false;}
-};
-$('googleBtn').onclick=async()=>{
- const notice=$('notice'); notice.textContent='Connecting to Google...'; $('googleBtn').disabled=true;
- try{
-  const role=$('role').value||'customer';
-  const result=await signInWithPopup(auth,googleProvider);
-  localStorage.setItem('mh_role_'+result.user.uid,role);
-  back.style.display='none';
- }catch(error){showError(error);}
- finally{$('googleBtn').disabled=false;}
-};
-
-function showDashboard(user){
- const role=localStorage.getItem('mh_role_'+user.uid)||'customer';
- $('dashWelcome').textContent='Welcome, '+(user.displayName||'Market Hub member')+'!';
- $('dashEmail').textContent=user.email||'Signed in with Google';
- $('dashRole').textContent=role==='seller'?'Seller account':'Customer account';
- $('sellerAccessBtn').style.display=role==='seller'?'block':'none';
- $('accountDashboard').style.display='block'; $('sellerStudio').style.display='none';
- $('products').style.display='none'; $('communityFeed').style.display='none'; $('categories').style.display='none';
-}
-function hideDashboard(){
- $('accountDashboard').style.display='none'; $('products').style.display='block';
- $('communityFeed').style.display='block'; $('categories').style.display='flex';
-}
-$('browseBtn').onclick=()=>{hideDashboard();$('products').scrollIntoView({behavior:'smooth'});};
-$('dashShopBtn').onclick=()=>{hideDashboard();$('products').scrollIntoView({behavior:'smooth'});};
-$('sellerAccessBtn').onclick=()=>{$('accountDashboard').style.display='none';$('sellerStudio').style.display='block';$('communityFeed').style.display='block';$('products').style.display='block';$('categories').style.display='flex';$('sellerStudio').scrollIntoView({behavior:'smooth'});};
-$('changeRoleBtn').onclick=()=>{const u=auth.currentUser;if(!u)return;const current=localStorage.getItem('mh_role_'+u.uid)||'customer';const next=current==='seller'?'customer':'seller';localStorage.setItem('mh_role_'+u.uid,next);showDashboard(u);$('dashboardNotice').textContent='Account type changed to '+next+'.';};
-$('dashboardLogoutBtn').onclick=async()=>{try{await signOut(auth);}catch(error){$('dashboardNotice').textContent=error.message;}};
-
-onAuthStateChanged(auth,user=>{
- if(user){
-  $('loginBtn').textContent='Log out'; $('joinBtn').textContent='My account';
-  $('loginBtn').onclick=async()=>{await signOut(auth);};
-  $('joinBtn').onclick=()=>showDashboard(user);
-  back.style.display='none'; showDashboard(user);
- }else{
-  $('loginBtn').textContent='Log in'; $('joinBtn').textContent='Join Market Hub';
-  $('loginBtn').onclick=()=>openModal(true); $('joinBtn').onclick=()=>openModal(false);
-  hideDashboard(); $('sellerStudio').style.display='none';
- }
-});
-
-let demoPosts=[];
-$('postForm').addEventListener('submit',e=>{
- e.preventDefault();
- const title=$('postTitle').value.trim(),description=$('postDescription').value.trim(),price=$('postPrice').value.trim(),link=$('postLink').value.trim(),file=$('postMedia').files[0],notice=$('postNotice');
- if(!title||!description){notice.textContent='Add a product name and description first.';return;}
- if(link&&!/^https?:\/\//i.test(link)){notice.textContent='Enter a valid link beginning with https://';return;}
- demoPosts.unshift({title,description,price,link,file,url:file?URL.createObjectURL(file):''});
- renderPosts();e.target.reset();notice.textContent='Preview published in this browser only. Connect the database and media storage to share it with all customers.';
-});
-function renderPosts(){
- const container=$('sellerPosts');container.innerHTML='';$('feedEmpty').style.display=demoPosts.length?'none':'block';
- demoPosts.forEach(p=>{
-  const card=document.createElement('article');card.className='product';
-  const media=document.createElement('div');media.className='photo';
-  if(p.file&&p.file.type.startsWith('video/')){const v=document.createElement('video');v.src=p.url;v.controls=true;v.style.width='100%';v.style.height='100%';v.style.objectFit='cover';media.append(v);}
-  else if(p.file&&p.file.type.startsWith('image/')){const img=document.createElement('img');img.src=p.url;img.alt=p.title;img.style.width='100%';img.style.height='100%';img.style.objectFit='cover';media.append(img);}
-  else{media.textContent='🛍️';}
-  const info=document.createElement('div');info.className='info';
-  const h=document.createElement('h3');h.textContent=p.title;
-  const d=document.createElement('p');d.textContent=p.description;d.style.fontSize='13px';
-  const pr=document.createElement('div');pr.className='price';pr.textContent=p.price;
-  const seller=document.createElement('div');seller.className='seller';seller.textContent='Seller post';
-  info.append(h,d,pr,seller);
-  if(p.link){const a=document.createElement('a');a.href=p.link;a.target='_blank';a.rel='noopener noreferrer';a.textContent='View product link';a.style.color='var(--purple)';info.append(a);}
-  card.append(media,info);container.append(card);
- });
-}
-renderPosts();render();
-</script>
-</body></html>
+import{initializeApp}from"https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
+import{getAuth,GoogleAuthProvider,signInWithPopup,createUserWithEmailAndPassword,signInWithEmailAndPassword,updateProfile,onAuthStateChanged,signOut}from"https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
+const app=initializeApp({apiKey:"AIzaSyCxW7mCItirOtAdoAJJiQHPnUobr_zC7kM",authDomain:"market-hub-9f2c4.firebaseapp.com",projectId:"market-hub-9f2c4",storageBucket:"market-hub-9f2c4.firebasestorage.app",messagingSenderId:"713305793318",appId:"1:713305793318:web:37b9d7ef8d1b5407dc57e7"});
+const auth=getAuth(app),provider=new GoogleAuthProvider(),$=id=>document.getElementById(id);let loginMode=false,category='All',userPosts=[];
+const products=[{name:'Wireless headphones',category:'Electronics',price:18500,seller:'Sound Corner',emoji:'🎧'},{name:'Everyday sneakers',category:'Fashion',price:24000,seller:'Urban Steps',emoji:'👟'},{name:'Minimal desk lamp',category:'Home',price:12500,seller:'Home Finds',emoji:'💡'},{name:'Skincare essentials',category:'Beauty',price:9800,seller:'Glow Store',emoji:'🧴'},{name:'Smart watch',category:'Electronics',price:32000,seller:'Tech Spot',emoji:'⌚'},{name:'Classic handbag',category:'Fashion',price:16000,seller:'Style Avenue',emoji:'👜'},{name:'Decorative vase',category:'Home',price:7500,seller:'Home Finds',emoji:'🏺'},{name:'Perfume collection',category:'Beauty',price:14500,seller:'Glow Store',emoji:'🌸'},{name:'Android smartphone',category:'Phones & Tablets',price:145000,seller:'Mobile World',emoji:'📱'}];
+const money=n=>'₦'+Number(n||0).toLocaleString('en-NG');
+function render(){const q=$('search').value.toLowerCase().trim(),items=[...userPosts,...products].filter(p=>(category==='All'||p.category===category)&&[p.name,p.seller,p.category,p.description||''].join(' ').toLowerCase().includes(q));$('grid').innerHTML=items.map((p,i)=>'<article class="product"><div class="photo">'+(p.image?'<img src="'+p.image+'" alt="" style="width:100%;height:100%;object-fit:cover">':p.emoji||'🛍️')+'</div><div class="info"><h3>'+escapeHtml(p.name)+'</h3><div class="price">'+money(p.price)+'</div><div class="seller">Sold by '+escapeHtml(p.seller||'Market Hub seller')+'</div><button class="buy" data-product="'+i+'">View product</button></div></article>').join('');$('empty').style.display=items.length?'none':'block';document.querySelectorAll('[data-product]').forEach((b,i)=>b.onclick=()=>{const p=items[i];alert(p.name+'\n'+money(p.price)+'\n'+(p.description||'Contact seller for more details.'))})}
+function escapeHtml(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+$('search').oninput=render;$('searchBtn').onclick=render;$('categories').onclick=e=>{if(e.target.dataset.category){category=e.target.dataset.category;document.querySelectorAll('.chip').forEach(b=>b.classList.toggle('active',b===e.target));render()}};
+function openModal(isLogin){loginMode=isLogin;$('modalTitle').textContent=isLogin?'Sign in to Market Hub':'Create your Market Hub account';$('modalDesc').textContent=isLogin?'Choose your account type, then sign in.':'Choose how you want to use Market Hub.';$('signupFields').style.display=isLogin?'none':'block';$('loginFields').style.display=isLogin?'block':'none';$('roleChoice').style.display='block';$('submitBtn').textContent=isLogin?'Sign in':'Create account';$('switchText').innerHTML=isLogin?'New here? <a href="#" id="switchMode">Create an account</a>':'Already registered? <a href="#" id="switchMode">Sign in</a>';$('notice').textContent='';$('modalBack').style.display='flex'}
+window.openMarketHubAccount=openModal;$('loginBtn').onclick=()=>openModal(true);$('joinBtn').onclick=()=>openModal(false);$('closeBtn').onclick=()=>$('modalBack').style.display='none';$('switchText').onclick=e=>{if(e.target.id==='switchMode'){e.preventDefault();openModal(!loginMode)}};
+function errorMessage(e){const m={'auth/email-already-in-use':'This email already has an account. Sign in instead.','auth/invalid-email':'Enter a valid email address.','auth/weak-password':'Choose a stronger password.','auth/invalid-credential':'Email or password is incorrect.','auth/popup-blocked':'Your browser blocked the Google sign-in window.','auth/unauthorized-domain':'This website is not authorized in Firebase.','auth/operation-not-allowed':'This sign-in method is not enabled.','auth/network-request-failed':'Check your internet connection.'};$('notice').textContent=m[e.code]||('Sign-in failed: '+e.message)}
+$('submitBtn').onclick=async()=>{const b=$('submitBtn');b.disabled=true;$('notice').textContent='Please wait...';try{const role=$('role').value;if(loginMode){const email=$('loginEmail').value.trim(),password=$('loginPassword').value;if(!email||!password)throw new Error('Enter your email and password.');const c=await signInWithEmailAndPassword(auth,email,password);localStorage.setItem('mh_role_'+c.user.uid,role)}else{const name=$('name').value.trim(),phone=$('phone').value.trim(),email=$('email').value.trim(),password=$('password').value;if(!name||!phone||!email||!password||!$('confirmPassword').value)throw new Error('Complete all the fields.');if(password.length<8)throw new Error('Password must have at least 8 characters.');if(password!==$('confirmPassword').value)throw new Error('Passwords do not match.');const c=await createUserWithEmailAndPassword(auth,email,password);await updateProfile(c.user,{displayName:name});localStorage.setItem('mh_role_'+c.user.uid,role);localStorage.setItem('mh_profile_'+c.user.uid,JSON.stringify({name,phone,role}))}$('modalBack').style.display='none'}catch(e){errorMessage(e)}finally{b.disabled=false}};
+$('googleBtn').onclick=async()=>{try{$('notice').textContent='Connecting to Google...';const c=await signInWithPopup(auth,provider);localStorage.setItem('mh_role_'+c.user.uid,$('role').value);$('modalBack').style.display='none'}catch(e){errorMessage(e)}};
+let currentUser=null;function dashboard(u){currentUser=u;const role=localStorage.getItem('mh_role_'+u.uid)||'customer',saved=JSON.parse(localStorage.getItem('mh_profile_'+u.uid)||'{}'),photo=localStorage.getItem('mh_photo_'+u.uid)||u.photoURL||'';$('dashboard').style.display='block';$('marketplace').style.display='block';$('dashName').textContent=saved.name||u.displayName||'My profile';$('dashEmail').textContent=u.email||'';$('dashRole').textContent=role==='seller'?'Seller account':'Customer account';$('profileName').value=saved.name||u.displayName||'';$('profilePreview').src=photo||$('profilePreview').src;$('sellerStudio').style.display='none';$('openSellerBtn').style.display=role==='seller'?'inline-block':'none';$('loginBtn').textContent='Log out';$('joinBtn').textContent='My profile'}
+function hideDash(){$('dashboard').style.display='none';$('marketplace').style.display='block';$('sellerStudio').style.display='none';$('loginBtn').textContent='Sign in';$('joinBtn').textContent='Account'}
+onAuthStateChanged(auth,u=>{if(u)dashboard(u);else{currentUser=null;hideDash()}});
+$('saveProfile').onclick=async()=>{if(!currentUser)return;const name=$('profileName').value.trim();try{if(name)await updateProfile(currentUser,{displayName:name});const old=JSON.parse(localStorage.getItem('mh_profile_'+currentUser.uid)||'{}');old.name=name;localStorage.setItem('mh_profile_'+currentUser.uid,JSON.stringify(old));const file=$('profilePhoto').files[0];if(file){if(!file.type.startsWith('image/'))throw new Error('Choose an image file.');if(file.size>1500000)throw new Error('Please choose an image smaller than 1.5 MB.');const reader=new FileReader();reader.onload=()=>{localStorage.setItem('mh_photo_'+currentUser.uid,reader.result);$('profilePreview').src=reader.result;$('profileNotice').textContent='Profile saved on this device.'};reader.readAsDataURL(file)}else $('profileNotice').textContent='Profile saved.';$('dashName').textContent=name||'My profile'}catch(e){$('profileNotice').textContent=e.message}};
+$('switchRoleBtn').onclick=()=>{if(!currentUser)return;const next=(localStorage.getItem('mh_role_'+currentUser.uid)||'customer')==='seller'?'customer':'seller';localStorage.setItem('mh_role_'+currentUser.uid,next);dashboard(currentUser);$('profileNotice').textContent='You are now using a '+next+' account.'};
+$('openSellerBtn').onclick=()=>{if(!currentUser)return;localStorage.setItem('mh_role_'+currentUser.uid,'seller');dashboard(currentUser);$('sellerStudio').style.display='block';$('sellerStudio').scrollIntoView({behavior:'smooth'})};
+$('browseBtn').onclick=()=>{$('sellerStudio').style.display='none';$('marketplace').style.display='block';$('products').scrollIntoView({behavior:'smooth'})};
+$('logoutBtn').onclick=()=>signOut(auth);
+$('postForm').onsubmit=e=>{e.preventDefault();if(!currentUser)return;const title=$('postTitle').value.trim(),description=$('postDescription').value.trim(),price=Number($('postPrice').value),category=$('postCategory').value,file=$('postPhoto').files[0];if(!title||!description||!price||price<1){$('postNotice').textContent='Enter a product name, description, and valid price.';return}const save=image=>{userPosts.unshift({name:title,description,price,category,seller:currentUser.displayName||'Market Hub seller',image});render();e.target.reset();$('postNotice').textContent='Product posted to this browser preview. Shared listings need Firebase database and storage.'};if(file){if(!file.type.startsWith('image/')){$('postNotice').textContent='Choose an image file.';return}if(file.size>1500000){$('postNotice').textContent='Choose an image smaller than 1.5 MB.';return}const reader=new FileReader();reader.onload=()=>save(reader.result);reader.readAsDataURL(file)}else save('')};
+render();
+</script></body></html>
