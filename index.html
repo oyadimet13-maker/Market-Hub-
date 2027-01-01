@@ -29,7 +29,7 @@
 </script>
 <script type="module">
 import{initializeApp}from"https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
-import{getAuth,GoogleAuthProvider,signInWithPopup,signInWithRedirect,createUserWithEmailAndPassword,signInWithEmailAndPassword,updateProfile,onAuthStateChanged,signOut,sendEmailVerification}from"https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
+import{getAuth,GoogleAuthProvider,getRedirectResult,signInWithPopup,signInWithRedirect,createUserWithEmailAndPassword,signInWithEmailAndPassword,updateProfile,onAuthStateChanged,signOut,sendEmailVerification}from"https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
 import{getFirestore,collection,addDoc,onSnapshot,query,orderBy,serverTimestamp,doc,setDoc,deleteDoc}from"https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
 const app=initializeApp({apiKey:"AIzaSyCxW7mCItirOtAdoAJJiQHPnUobr_zC7kM",authDomain:"market-hub-9f2c4.firebaseapp.com",projectId:"market-hub-9f2c4",storageBucket:"market-hub-9f2c4.firebasestorage.app",messagingSenderId:"713305793318",appId:"1:713305793318:web:37b9d7ef8d1b5407dc57e7"});
 const auth=getAuth(app),db=getFirestore(app),provider=new GoogleAuthProvider(),$=id=>document.getElementById(id);let loginMode=false,category='All',products=[],cart=[],stopProducts=null;
